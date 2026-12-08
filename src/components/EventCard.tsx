@@ -6,7 +6,7 @@ import { tz } from "@date-fns/tz";
 import Image from "next/image";
 import { useState } from "react";
 
-import { teko, notoSansDisplay } from "@/fonts";
+import { teko } from "@/fonts";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import { Event, TicketInfo } from "@/types";
@@ -48,12 +48,10 @@ export default function EventCard({ event }: EventCardProps) {
   return (
     <Card className="flex min-w-full flex-col xl:min-h-96">
       <div className="border-b-purple-light border-b-2 flex flex-row justify-between">
-        <h2 className={`${teko.className} text-4xl xl:text-5xl text-yellow`}>
+        <h3 className={`${teko.className} text-4xl xl:text-5xl text-yellow`}>
           {title}
-        </h2>
-        <p className={`${notoSansDisplay.className} text-2xl xl:text-3xl`}>
-          {dateFormatted}
-        </p>
+        </h3>
+        <p className="text-2xl xl:text-3xl">{dateFormatted}</p>
       </div>
       <div className="flex flex-col gap-2 xl:gap-4 text-xl xl:text-3xl p-x-4 pt-4">
         <div className="flex flex-row justify-between">

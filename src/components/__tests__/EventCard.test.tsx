@@ -5,7 +5,6 @@ import EventCard from "../EventCard";
 // next/font only works inside the Next.js compiler
 vi.mock("@/fonts", () => ({
   teko: { className: "teko" },
-  notoSansDisplay: { className: "noto-display" },
 }));
 
 afterEach(cleanup);
@@ -19,6 +18,15 @@ const event = {
   addressUrl: "https://example.com/map",
   show: "2027-01-02T03:00:00Z",
 };
+
+describe("EventCard heading", () => {
+  it("titles the card with a level 3 heading", () => {
+    render(<EventCard event={event} />);
+    expect(
+      screen.getByRole("heading", { level: 3, name: "Show" }),
+    ).toBeTruthy();
+  });
+});
 
 describe("EventCard tickets", () => {
   it("links to tickets without nesting a button in the link", () => {

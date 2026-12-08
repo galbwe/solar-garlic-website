@@ -9,7 +9,6 @@ vi.mock("next/image", () => ({
 
 vi.mock("next/font/google", () => ({
   Noto_Sans: () => ({ className: "mock-noto-sans" }),
-  Noto_Sans_Display: () => ({ className: "mock-noto-sans-display" }),
   Teko: () => ({ className: "mock-teko" }),
 }));
 
@@ -98,6 +97,11 @@ describe("Accordion", () => {
     expect(optionEl?.className).toContain("border-y-yellow");
     const otherOptionEl = screen.getByText("Option One").closest("li");
     expect(otherOptionEl?.className).not.toContain("border-y-yellow");
+  });
+
+  it("does not add headings to the document outline", () => {
+    render(<Accordion groups={groups} selectedGroupId="group-1" />);
+    expect(screen.queryByRole("heading")).toBeNull();
   });
 
   it("does not throw when onGroupClick/onOptionClick are omitted", () => {

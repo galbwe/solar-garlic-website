@@ -22,13 +22,16 @@ export default function EventPage() {
       <div className="flex flex-row flex-wrap justify-center items-center xl:items-start w-full">
         {!!events && events.length > 0 ? (
           <div className="flex flex-col gap-4 items-center xl:items-start xl:w-5/12 xl:h-full">
+            <h2 className="sr-only">Upcoming shows</h2>
             {events.map((e) => (
               <EventCard key={e.title} event={e} />
             ))}
           </div>
         ) : (
           <Card className="flex flex-col items-center justify-center gap-4 text-center">
-            <h2 className="text-4xl">No upcoming shows.</h2>
+            <h2 className="font-display text-yellow text-5xl">
+              No upcoming shows.
+            </h2>
             <p className="text-xl">
               Check us out on social to find out about our next show.
             </p>
