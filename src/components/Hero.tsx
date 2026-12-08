@@ -64,22 +64,26 @@ function HeroImage() {
   const {
     props: { srcSet: largeSrcSet },
   } = getImageProps({ ...common, src: armadilloRanch01 });
-  // TODO: get a small image for armadillo ranch
   const { props: small } = getImageProps({
     ...common,
     src: armadilloRanch01sm,
+    loading: "eager",
     fetchPriority: "high",
   });
 
   // <picture> lets the browser pick one file before any JavaScript runs
   return (
     <picture>
-      {/* matches the lg breakpoint */}
-      <source media="(min-width: 768px)" srcSet={largeSrcSet} sizes="100vw" />
+      {/* the narrow crop is only for portrait screens below md */}
+      <source
+        media="(min-width: 768px), (orientation: landscape)"
+        srcSet={largeSrcSet}
+        sizes="100vw"
+      />
       <img
         {...small}
         alt={common.alt}
-        className="absolute inset-0 -z-50 h-full w-full 2xl:fixed 2xl:inset-auto 2xl:top-0 2xl:left-1/4 2xl:h-auto 2xl:w-[1400px]"
+        className="fixed inset-0 -z-50 h-full w-full object-cover object-center"
       />
     </picture>
   );

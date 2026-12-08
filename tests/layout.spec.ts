@@ -56,18 +56,7 @@ for (const { name, width, height } of VIEWPORTS) {
       await expect
         .poll(() => image.evaluate((el: HTMLImageElement) => el.currentSrc))
         .toMatch(expected);
-      const imageBox = await box(image);
-      if (width >= 2000) {
-        expect(imageBox.width).toBe(1400);
-        expect(imageBox.x).toBe(width / 4);
-        // keeps the photo's proportions instead of stretching it
-        const ratio = await image.evaluate(
-          (el: HTMLImageElement) => el.naturalWidth / el.naturalHeight,
-        );
-        expect(imageBox.width / imageBox.height).toBeCloseTo(ratio, 1);
-      } else {
-        expect(imageBox.width).toBe(width);
-      }
+      expect(await box(image)).toEqual({ x: 0, y: 0, width, height });
     });
 
     test('about band photo is shown on desktop only', async ({ page }) => {
