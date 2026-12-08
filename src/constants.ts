@@ -100,7 +100,19 @@ export const SINGLES = [
 ];
 
 // TODO: move events to an api call
-export const EVENTS: Event[] = [];
+export const EVENTS: Event[] = [
+  {
+    id: uuid4(),
+    title: "SG at the DMV",
+    venue: "The DMV",
+    venueUrl: "https://dodenver.diy/place/44/The%20Denver%20Music%20Venue%20(DMV)",
+    address: "2424 East 43rd Ave. Denver CO",
+    addressUrl: "https://maps.app.goo.gl/9oCT38oQipKHBRGNA",
+    show: "2027-02-28T02:00:00",
+    timezone: "America/Denver",
+    bands: ["ETAM"],
+  },
+];
 
 export const PAST_EVENTS = [
   {

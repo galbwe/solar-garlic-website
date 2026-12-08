@@ -47,14 +47,14 @@ export default function EventCard({ event }: EventCardProps) {
 
   return (
     <Card className="flex min-w-full flex-col xl:min-h-96">
-      <div className="border-b-purple-light border-b-2 flex flex-row justify-between">
+      <div className="border-b-purple-light flex flex-row flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b-2 pb-3">
         <h3 className={`${teko.className} text-4xl xl:text-5xl text-yellow`}>
           {title}
         </h3>
-        <p className="text-2xl xl:text-3xl">{dateFormatted}</p>
+        <p className="text-xl xl:text-2xl">{dateFormatted}</p>
       </div>
       <div className="flex flex-col gap-2 xl:gap-4 text-xl xl:text-3xl p-x-4 pt-4">
-        <div className="flex flex-row justify-between">
+        <div className="flex flex-row flex-wrap justify-between gap-x-6">
           <a
             className="hover:text-yellow hover:underline"
             href={venueUrl}

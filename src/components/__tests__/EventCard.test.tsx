@@ -28,6 +28,15 @@ describe("EventCard heading", () => {
   });
 });
 
+describe("EventCard header", () => {
+  it("wraps the date below a title instead of squeezing both", () => {
+    render(<EventCard event={event} />);
+    const header = screen.getByRole("heading", { name: "Show" }).parentElement;
+    expect(header?.classList).toContain("flex-wrap");
+    expect(header?.classList).toContain("gap-x-6");
+  });
+});
+
 describe("EventCard tickets", () => {
   it("links to tickets without nesting a button in the link", () => {
     render(
