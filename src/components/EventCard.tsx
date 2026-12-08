@@ -7,6 +7,8 @@ import Image from "next/image";
 import { useState } from "react";
 
 import { teko, notoSansDisplay } from "@/fonts";
+import Button from "@/components/ui/Button";
+import Card from "@/components/ui/Card";
 import { Event, TicketInfo } from "@/types";
 import locationIconWhite from "../../public/location-icon-white.svg";
 
@@ -44,7 +46,7 @@ export default function EventCard({ event }: EventCardProps) {
     : null;
 
   return (
-    <div className="border-2 border-purple-light bg-purple flex flex-col p-6 xl:p-8 rounded-sm min-w-full xl:min-h-96">
+    <Card className="flex min-w-full flex-col xl:min-h-96">
       <div className="border-b-purple-light border-b-2 flex flex-row justify-between">
         <h2 className={`${teko.className} text-4xl xl:text-5xl text-yellow`}>
           {title}
@@ -89,29 +91,26 @@ export default function EventCard({ event }: EventCardProps) {
         {!!cover && <p>${cover} cover</p>}
         {!!ticketsUrl && (
           <div className="w-full flex flex-row justify-center">
-            <a
-              className="hover:text-yellow hover:underline"
+            <Button
+              className="mt-4 w-full text-xl"
               href={ticketsUrl}
               target="_blank"
               rel="noopener noreferrer"
             >
-              <button className="cursor-pointer text-2xl font-bold bg-blue-500 text-white px-4 py-2 mt-4 rounded-sm w-full h-14">
-                Get Tickets
-              </button>
-            </a>
+              Get Tickets
+            </Button>
           </div>
         )}
         {!!extraText && <p className="text-md font-light">{extraText}</p>}
 
         {!!ticketInfo && !showTicketInfo && (
           <div className="w-full flex flex-row justify-center">
-            <button
-              type="submit"
-              className="cursor-pointer text-2xl font-bold bg-blue-500 text-white px-4 py-2 mt-4 rounded-sm w-full xl:w-1/2 h-14"
+            <Button
+              className="mt-4 w-full text-xl xl:w-1/2"
               onClick={() => setShowTicketInfo(true)}
             >
               Get Tickets
-            </button>
+            </Button>
           </div>
         )}
 
@@ -119,7 +118,7 @@ export default function EventCard({ event }: EventCardProps) {
           <TicketInfoPanel ticketInfo={ticketInfo} />
         )}
       </div>
-    </div>
+    </Card>
   );
 }
 
@@ -134,8 +133,7 @@ function TicketInfoPanel({ ticketInfo }: { ticketInfo: TicketInfo }) {
               href={link.url}
               target="_blank"
               rel="noopener noreferrer"
-              style={{ color: "#FFCB2E" }}
-              className="underline hover:opacity-80"
+              className="text-yellow underline hover:opacity-80"
             >
               {link.text}
             </a>

@@ -15,6 +15,7 @@ import { Noto_Sans, Noto_Sans_Display, Teko } from "next/font/google";
 //   400 — regular        (all heading elements; no font-weight utilities applied)
 
 export const notoSans = Noto_Sans({
+  variable: "--font-noto-sans",
   subsets: ["latin"],
   display: "swap",
   weight: ["300", "400", "600", "700"],
@@ -27,6 +28,7 @@ export const notoSansDisplay = Noto_Sans_Display({
 });
 
 export const teko = Teko({
+  variable: "--font-teko",
   subsets: ["latin"],
   display: "swap",
   weight: ["400"],

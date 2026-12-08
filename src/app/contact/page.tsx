@@ -4,6 +4,11 @@ import { useState } from "react";
 import { CONTACT_INFO } from "@/constants";
 import { API_HOST } from "@/environment";
 import { teko } from "@/fonts";
+import Button from "@/components/ui/Button";
+import Card from "@/components/ui/Card";
+import Container from "@/components/ui/Container";
+import Input from "@/components/ui/Input";
+import PageHeader from "@/components/ui/PageHeader";
 
 export default function Contact() {
   const [email, setEmail] = useState("");
@@ -51,14 +56,10 @@ export default function Contact() {
   };
 
   return (
-    <section className="w-full h-full flex flex-col justify-start items-center pt-8 gap-2">
-      <div className="bg-purple w-full max-w-5xl xl:w-2/3 flex flex-col justify-start items-center gap-6 py-6 border-2 border-purple-light rounded-sm">
-        <h1
-          className={`${teko.className} text-yellow text-7xl self-center text-center`}
-        >
-          Contact
-        </h1>
-        <ul className="w-11/12 xl:w-2/3">
+    <Container className="flex flex-col pb-10">
+      <PageHeader title="Contact" />
+      <Card className="mb-4">
+        <ul className="mx-auto w-full max-w-2xl">
           {CONTACT_INFO.map(({ label, value, href }) => {
             return (
               <li
@@ -76,11 +77,11 @@ export default function Contact() {
             );
           })}
         </ul>
-      </div>
-      <div className="bg-purple w-full max-w-5xl xl:w-2/3 flex flex-col justify-start items-center gap-6 px-4 lg:px-0 py-6 border-2 border-purple-light rounded-sm">
+      </Card>
+      <Card>
         <form
           onSubmit={handleSubscribeToMailingList}
-          className="space-y-4 w-full lg:w-2/3 flex flex-col items-start"
+          className="mx-auto flex w-full max-w-2xl flex-col items-start space-y-4"
         >
           <h2
             className={`${teko.className} text-yellow text-5xl lg:text-7xl self-center w-full text-center lg:text-start`}
@@ -91,21 +92,17 @@ export default function Contact() {
             Enter your email to get the latest updates on Solar Garlic shows and
             releases!
           </p>
-          <input
+          <Input
             type="email"
             name="email"
             placeholder="jammer@funkytimes.com"
             value={email}
             onChange={handleEmailChange}
             required
-            className="block w-full p-2 border text-black bg-white h-14"
           />
-          <button
-            type="submit"
-            className="text-2xl font-bold bg-blue-500 text-white px-4 py-2 rounded-sm w-full h-14"
-          >
+          <Button type="submit" className="w-full text-xl">
             Sign Up
-          </button>
+          </Button>
           {
             // TODO: add styling depending on status type
             status?.message &&
@@ -124,7 +121,7 @@ export default function Contact() {
               ))
           }
         </form>
-      </div>
-    </section>
+      </Card>
+    </Container>
   );
 }

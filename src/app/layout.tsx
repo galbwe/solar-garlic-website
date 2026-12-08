@@ -3,7 +3,7 @@ import "./globals.css";
 
 import { NAV_ITEMS } from "@/constants";
 import Nav from "@/components/Nav";
-import { notoSans } from "@/fonts";
+import { notoSans, teko } from "@/fonts";
 
 export const metadata: Metadata = {
   title: "Solar Garlic",
@@ -17,10 +17,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${notoSans.className} antialiased bg-purple w-screen h-screen text-white`}
-      >
+    <html lang="en" className={`${notoSans.variable} ${teko.variable}`}>
+      <body className="bg-purple h-screen w-screen font-sans text-white antialiased">
         <Nav items={NAV_ITEMS} />
 
         {children}
