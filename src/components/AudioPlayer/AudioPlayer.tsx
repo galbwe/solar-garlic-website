@@ -28,7 +28,7 @@ export default function AudioPlayer({
   const { currentSong } = player;
 
   return (
-    <div className="flex flex-col bg-purple p-8 rounded-sm items-center gap-4 w-11/12 xl:w-4/5 mt-4 xl:mt-0 max-w-xl">
+    <div className="flex flex-col bg-purple p-8 rounded-sm shadow-card items-center gap-4 w-11/12 xl:w-4/5 mt-4 xl:mt-0 max-w-xl">
       <audio
         ref={player.audioRef}
         src={currentSong ? getDownloadUrl(currentSong) : undefined}
