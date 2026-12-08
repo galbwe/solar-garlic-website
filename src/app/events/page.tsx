@@ -7,7 +7,9 @@ import djGuysPhoto01 from "../../../public/solar-garlic-dj-guys-01.png";
 import EventCard from "@/components/EventCard";
 import SocialLinks from "@/components/SocialLinks";
 import { EVENTS } from "@/constants";
-import { teko } from "@/fonts";
+import Card from "@/components/ui/Card";
+import Container from "@/components/ui/Container";
+import PageHeader from "@/components/ui/PageHeader";
 
 import type { Event } from "@/types";
 
@@ -15,23 +17,23 @@ export default function EventPage() {
   const events = getFutureEvents(EVENTS);
 
   return (
-    <section className="mt-8 px-2 md:px-4 lg:px-8 flex flex-col items-center">
-      <h1 className={`${teko.className} text-8xl text-yellow`}>Events</h1>
+    <Container className="flex flex-col items-center">
+      <PageHeader title="Events" />
       <div className="flex flex-row flex-wrap justify-center items-center xl:items-start w-full">
         {!!events && events.length > 0 ? (
-          <div className="flex flex-col gap-4 pt-8 items-center xl:items-start xl:w-5/12 xl:h-full">
+          <div className="flex flex-col gap-4 items-center xl:items-start xl:w-5/12 xl:h-full">
             {events.map((e) => (
               <EventCard key={e.title} event={e} />
             ))}
           </div>
         ) : (
-          <div className="flex flex-col gap-4 justify-center items-center xl:h-700px p-4 mt-6 rounded-sm bg-purple">
+          <Card className="flex flex-col items-center justify-center gap-4 text-center">
             <h2 className="text-4xl">No upcoming shows.</h2>
             <p className="text-xl">
               Check us out on social to find out about our next show.
             </p>
             <SocialLinks width={40} height={40} />
-          </div>
+          </Card>
         )}
         <div className="p-8">
           <Image
@@ -43,7 +45,7 @@ export default function EventPage() {
           />
         </div>
       </div>
-    </section>
+    </Container>
   );
 }
 

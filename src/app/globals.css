@@ -17,6 +17,24 @@
   --color-yellow-dark: #ffbf00;
 
   --color-accent: #830c0c;
+
+  --color-lavender-light: #e8dcf7;
+  --color-lavender: #cfb8ea;
+
+  --color-surface: var(--color-purple);
+  --color-surface-raised: var(--color-purple-light);
+  --color-border: color-mix(in oklab, var(--color-purple-light) 92%, white);
+  --color-muted: #cbbbd9; /* secondary text on purple */
+
+  --radius-card: 0.75rem;
+  --radius-control: 0.5rem; /* buttons and text fields */
+  --shadow-card: 0 10px 30px -10px rgb(0 0 0 / 0.6);
+}
+
+/* inline: these variables are defined by next/font, see fonts.ts */
+@theme inline {
+  --font-display: var(--font-teko);
+  --font-sans: var(--font-noto-sans);
 }
 
 /*
@@ -38,8 +56,6 @@
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
-
   /* circular background pattern */
   --c1: var(--color-purple-light); /* color 1*/
   --c2: var(--color-purple); /* color 2*/

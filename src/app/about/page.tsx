@@ -9,17 +9,16 @@ import mel from "../../../public/mel.jpg";
 
 import Image from "next/image";
 import { teko } from "@/fonts";
+import Card from "@/components/ui/Card";
+import Container from "@/components/ui/Container";
+import PageHeader from "@/components/ui/PageHeader";
 
 export default function About() {
   return (
-    <div className="w-screen flex flex-col justify-center items-center xl:gap-6 xl:mt-12 pb-40">
-      <h1
-        className={`${teko.className} text-5xl md:text-7xl text-yellow pb-0 xl:pb-2`}
-      >
-        About
-      </h1>
-      <section className="flex flex-row max-w-full xl:max-w-4/5 justify-center gap-4">
-        <div className="w-full xl:w-1/3 p-4 md:p-12 text-2xl bg-purple lg:rounded-sm border-y-2 lg:border-2 border-purple-light">
+    <Container className="flex flex-col items-center pb-40">
+      <PageHeader title="About" />
+      <section className="flex w-full flex-row justify-center gap-4">
+        <Card className="w-full text-lg leading-relaxed lg:text-xl xl:w-1/2">
           <p>
             Solar Garlic is a Denver-based jam band mixing funk and indie vibes
             into their original music and covers. Brought together in late 2023
@@ -33,8 +32,8 @@ export default function About() {
             The band is excited to introduce new music and return to the stage
             in 2026. See you out there!
           </p>
-        </div>
-        <div className="hidden xl:block xl:w-2/3">
+        </Card>
+        <div className="hidden xl:block xl:w-1/2">
           <Image
             className="w-full h-full aspect-video object-cover rounded-sm border-2 border-purple-light"
             src={bandPhoto}
@@ -45,7 +44,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="mt-15 flex flex-col max-w-4/5 justify-center items-center gap-10">
+      <section className="mt-15 flex w-full flex-col justify-center items-center gap-10">
         <h2
           className={`${teko.className} text-3xl md:text-6xl text-yellow pb-0 xl:pb-2`}
         >
@@ -102,6 +101,6 @@ export default function About() {
           </li>
         </ul>
       </section>
-    </div>
+    </Container>
   );
 }

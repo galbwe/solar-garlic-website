@@ -91,6 +91,27 @@ for (const { name, width, height } of VIEWPORTS) {
       });
     }
 
+    test('every page has the same visible heading', async ({ page }) => {
+      const pages = [
+        ['/about', 'About'],
+        ['/contact', 'Contact'],
+        ['/events', 'Events'],
+        ['/music', 'Music'],
+        ['/videos', 'Videos'],
+        ['/success', 'Success!'],
+      ];
+      for (const [route, title] of pages) {
+        await page.goto(route);
+        const heading = page.getByRole('heading', { level: 1, name: title });
+        await expect(heading, route).toBeVisible();
+        await expect(heading, route).toHaveCSS('font-family', /Teko/);
+        await expect(heading, route).toHaveCSS(
+          'font-size',
+          width >= 768 ? '96px' : '60px',
+        );
+      }
+    });
+
     test('events photo is sized for the viewport', async ({ page }) => {
       await page.goto('/events');
       const photo = page.getByAltText('Solar Garlic jamming at a rehearsal');
