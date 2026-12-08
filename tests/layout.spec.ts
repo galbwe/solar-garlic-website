@@ -1,0 +1,116 @@
+import { test, expect, type Page, type Locator } from '@playwright/test';
+
+// The layout must be right in the server-rendered HTML, so run without JS.
+test.use({ javaScriptEnabled: false });
+
+const VIEWPORTS = [
+  { name: 'mobile', width: 375, height: 740 },
+  { name: 'tablet', width: 800, height: 800 },
+  { name: 'desktop', width: 1280, height: 800 },
+  { name: 'wide', width: 2100, height: 1100 },
+];
+
+async function box(locator: Locator) {
+  const result = await locator.boundingBox();
+  expect(result).not.toBeNull();
+  return result!;
+}
+
+const link = (page: Page, name: string) =>
+  page.getByRole('link', { name, exact: true });
+
+for (const { name, width, height } of VIEWPORTS) {
+  test.describe(`layout without JS: ${name}`, () => {
+    test.use({ viewport: { width, height } });
+
+    const isDesktop = width >= 1024;
+
+    test('nav matches the viewport', async ({ page }) => {
+      await page.goto('/about');
+      const hamburger = page.getByAltText('Hamburger icon');
+      if (isDesktop) {
+        await expect(link(page, 'Music')).toBeVisible();
+        await expect(hamburger).toBeHidden();
+      } else {
+        await expect(hamburger).toBeVisible();
+        await expect(link(page, 'Music')).toHaveCount(0);
+      }
+    });
+
+    test('hero links and image match the viewport', async ({ page }) => {
+      await page.goto('/');
+      const links = page.locator('section').getByRole('link');
+      await expect(links).toHaveCount(5);
+      const first = await box(links.nth(0));
+      const second = await box(links.nth(1));
+      if (width >= 768) {
+        expect(second.x).toBeGreaterThan(first.x);
+      } else {
+        expect(second.y).toBeGreaterThan(first.y);
+      }
+
+      const image = page.getByAltText(/Solar Garlic on stage/);
+      await expect(image).toHaveCount(1);
+      const expected =
+        width >= 768 ? /armadillo-ranch-01\./ : /armadillo-ranch-01-sm\./;
+      await expect
+        .poll(() => image.evaluate((el: HTMLImageElement) => el.currentSrc))
+        .toMatch(expected);
+      const imageBox = await box(image);
+      if (width >= 2000) {
+        expect(imageBox.width).toBe(1400);
+        expect(imageBox.x).toBe(width / 4);
+        // keeps the photo's proportions instead of stretching it
+        const ratio = await image.evaluate(
+          (el: HTMLImageElement) => el.naturalWidth / el.naturalHeight,
+        );
+        expect(imageBox.width / imageBox.height).toBeCloseTo(ratio, 1);
+      } else {
+        expect(imageBox.width).toBe(width);
+      }
+    });
+
+    test('about band photo is shown on desktop only', async ({ page }) => {
+      await page.goto('/about');
+      const photo = page.getByAltText('Solar Garlic at a rehearsal');
+      await expect(photo).toHaveCount(1);
+      await expect(photo).toBeVisible({ visible: isDesktop });
+    });
+
+    for (const route of ['/music', '/videos']) {
+      test(`${route} list is placed beside or below the player`, async ({
+        page,
+      }) => {
+        await page.goto(route);
+        const list = page.locator('ul.accordion');
+        await expect(list).toHaveCount(1);
+        await expect(list).toBeVisible();
+        const player =
+          route === '/music'
+            ? page.getByRole('button', { name: 'Play' })
+            : page.locator('iframe');
+        const listBox = await box(list);
+        const playerBox = await box(player);
+        if (isDesktop) {
+          expect(listBox.x).toBe(0);
+          expect(listBox.width).toBe(320);
+          expect(playerBox.x).toBeGreaterThanOrEqual(320);
+        } else {
+          expect(listBox.width).toBe(width);
+          expect(listBox.y).toBeGreaterThan(playerBox.y);
+        }
+      });
+    }
+
+    test('events photo is sized for the viewport', async ({ page }) => {
+      await page.goto('/events');
+      const photo = page.getByAltText('Solar Garlic jamming at a rehearsal');
+      const { width: photoWidth } = await box(photo);
+      if (isDesktop) {
+        expect(photoWidth).toBe(700);
+      } else {
+        expect(photoWidth).toBeLessThanOrEqual(Math.min(480, width));
+      }
+    });
+  });
+}

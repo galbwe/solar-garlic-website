@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { getImageProps } from "next/image";
 
 import armadilloRanch01sm from "../../public/armadillo-ranch-01-sm.jpg";
 
@@ -9,8 +9,6 @@ import armadilloRanch01 from "../../public/armadillo-ranch-01.jpg";
 import NavLinks from "./NavLinks";
 import { NAV_ITEMS } from "@/constants";
 import { teko } from "@/fonts";
-import useWindowSize from "@/hooks/useWindowSize";
-import useBreakpoint from "@/hooks/useBreakpoint";
 
 interface HeroProps {
   title: string;
@@ -18,8 +16,6 @@ interface HeroProps {
 
 export default function Hero({ title }: HeroProps) {
   const navItems = NAV_ITEMS.filter((item) => item.href != "/");
-
-  const { isBreakpointOrAbove } = useBreakpoint();
 
   return (
     <>
@@ -30,15 +26,12 @@ export default function Hero({ title }: HeroProps) {
           <h1 className="text-center text-8xl lg:text-8xl xl:text-9xl text-yellow">
             {title}
           </h1>
-          {isBreakpointOrAbove("lg") ? (
-            <div className="flex">
-              <NavLinks items={navItems} linkSize="text-4xl" />
-            </div>
-          ) : (
-            <div className="flex order-last">
-              <NavLinks mobile items={navItems} linkSize="text-4xl" />
-            </div>
-          )}
+          <div className="hidden lg:flex">
+            <NavLinks items={navItems} linkSize="text-4xl" />
+          </div>
+          <div className="flex order-last lg:hidden">
+            <NavLinks mobile items={navItems} linkSize="text-4xl" />
+          </div>
         </div>
       </section>
       <OpaqueOverlay />
@@ -67,44 +60,27 @@ function OpaqueOverlay() {
 }
 
 function HeroImage() {
-  const { width } = useWindowSize();
-  const { isBreakpointOrAbove, isBreakpointOrBelow } = useBreakpoint();
+  const common = { alt: "Solar Garlic on stage", sizes: "100vw" };
+  const {
+    props: { srcSet: largeSrcSet },
+  } = getImageProps({ ...common, src: armadilloRanch01 });
+  // TODO: get a small image for armadillo ranch
+  const { props: small } = getImageProps({
+    ...common,
+    src: armadilloRanch01sm,
+    fetchPriority: "high",
+  });
 
-  if (isBreakpointOrAbove("lg") && isBreakpointOrBelow("xl")) {
-    return (
-      <Image
-        fill
-        className="-z-50"
-        src={armadilloRanch01}
-        alt="Solar Garlic on stage"
-      />
-    );
-  }
-
-  if (isBreakpointOrAbove("2xl")) {
-    return (
-      <Image
-        width={width <= 1800 ? 1080 : 1400}
-        height={width <= 1800 ? 813 : 1054}
-        className={`
-              -z-50 
-              fixed
-              ${width <= 1800 ? "left-48" : "left-1/4"}
-              top-0
-            `}
-        src={armadilloRanch01}
-        alt="Solar Garlic on stage"
-      />
-    );
-  }
-
+  // <picture> lets the browser pick one file before any JavaScript runs
   return (
-    <Image
-      fill
-      className="-z-50"
-      // TODO: get a small image for armadillo ranch
-      src={armadilloRanch01sm}
-      alt="Solar Garlic on stage at The Lion's Lair."
-    />
+    <picture>
+      {/* matches the lg breakpoint */}
+      <source media="(min-width: 768px)" srcSet={largeSrcSet} sizes="100vw" />
+      <img
+        {...small}
+        alt={common.alt}
+        className="absolute inset-0 -z-50 h-full w-full 2xl:fixed 2xl:inset-auto 2xl:top-0 2xl:left-1/4 2xl:h-auto 2xl:w-[1400px]"
+      />
+    </picture>
   );
 }

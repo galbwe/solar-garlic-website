@@ -6,14 +6,11 @@ import hazel from "../../../public/hazel.jpg";
 import sabrina from "../../../public/sabrina.jpg";
 import wes from "../../../public/wes.jpg";
 import mel from "../../../public/mel.jpg";
-import useBreakpoint from "@/hooks/useBreakpoint";
 
 import Image from "next/image";
 import { teko } from "@/fonts";
 
 export default function About() {
-  const { isBreakpointOrAbove } = useBreakpoint();
-
   return (
     <div className="w-screen flex flex-col justify-center items-center xl:gap-6 xl:mt-12 pb-40">
       <h1
@@ -37,17 +34,15 @@ export default function About() {
             in 2026. See you out there!
           </p>
         </div>
-        {!!isBreakpointOrAbove("xl") && (
-          <div className="xl:w-2/3">
-            <Image
-              className="w-full h-full aspect-video object-cover rounded-sm border-2 border-purple-light"
-              src={bandPhoto}
-              width={1200}
-              height={675}
-              alt="Solar Garlic at a rehearsal"
-            />
-          </div>
-        )}
+        <div className="hidden xl:block xl:w-2/3">
+          <Image
+            className="w-full h-full aspect-video object-cover rounded-sm border-2 border-purple-light"
+            src={bandPhoto}
+            width={1200}
+            height={675}
+            alt="Solar Garlic at a rehearsal"
+          />
+        </div>
       </section>
 
       <section className="mt-15 flex flex-col max-w-4/5 justify-center items-center gap-10">
