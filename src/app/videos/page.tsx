@@ -7,13 +7,11 @@ import { tz } from "@date-fns/tz";
 import YoutubePlayer from "@/components/YoutubePlayer";
 import { PAST_EVENTS } from "@/constants";
 import Accordion from "@/components/Accordion";
-import useBreakpoint from "@/hooks/useBreakpoint";
-import { teko } from "@/fonts";
+import MediaLayout from "@/components/MediaLayout";
 
 import { AccordionGroup, AccordionOption, Event, Video } from "@/types";
 
 export default function VideosPage() {
-  const { isBreakpointOrAbove, isBreakpointOrBelow } = useBreakpoint();
   // TODO: get list of past events from an api endpoint
   const events = PAST_EVENTS ?? [];
   const defaultEvent = events && events.length > 0 ? events[0] : null;
@@ -36,50 +34,25 @@ export default function VideosPage() {
   };
 
   return (
-    <section className="h-screen max-h-screen flex flex-col items-center">
-      <div className="flex flex-row h-screen max-h-screen w-screen">
-        {isBreakpointOrAbove("xl") && (
-          <Accordion
-            groups={events.map(getAccordionGroup)}
-            selectedGroupId={selectedGroupId}
-            selectedOptionId={selectedVideo?.id ?? null}
-            onGroupClick={handleGroupClick}
-            onOptionClick={handleOptionClick}
-          />
-        )}
-        <div
-          className={`
-                    w-full
-                    flex
-                    flex-col
-                    justify-start
-                    items-center
-                    gap-4
-                    xl:gap-0
-                `}
-        >
-          <h1
-            className={`${teko.className} hidden xl:flex xl:text-7xl py-5 text-yellow`}
-          >
-            Videos
-          </h1>
-          <YoutubePlayer
-            src={selectedVideo?.url}
-            autoplay={autoplay}
-            fallbackUrl="https://www.youtube.com/@Solar_Garlic_Band"
-          />
-          {isBreakpointOrBelow("lg") && (
-            <Accordion
-              groups={events.map(getAccordionGroup)}
-              selectedGroupId={selectedGroupId}
-              selectedOptionId={selectedVideo?.id ?? null}
-              onGroupClick={handleGroupClick}
-              onOptionClick={handleOptionClick}
-            />
-          )}
-        </div>
-      </div>
-    </section>
+    <MediaLayout
+      title="Videos"
+      player={
+        <YoutubePlayer
+          src={selectedVideo?.url}
+          autoplay={autoplay}
+          fallbackUrl="https://www.youtube.com/@Solar_Garlic_Band"
+        />
+      }
+      list={
+        <Accordion
+          groups={events.map(getAccordionGroup)}
+          selectedGroupId={selectedGroupId}
+          selectedOptionId={selectedVideo?.id ?? null}
+          onGroupClick={handleGroupClick}
+          onOptionClick={handleOptionClick}
+        />
+      }
+    />
   );
 }
 

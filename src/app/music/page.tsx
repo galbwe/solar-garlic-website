@@ -6,8 +6,7 @@ import { format } from "date-fns";
 import { CERVANTES_RECORDINGS, SINGLES } from "@/constants";
 import Accordion from "@/components/Accordion";
 import AudioPlayer from "@/components/AudioPlayer/AudioPlayer";
-import useBreakpoint from "@/hooks/useBreakpoint";
-import { teko } from "@/fonts";
+import MediaLayout from "@/components/MediaLayout";
 
 import { AccordionGroup, AccordionOption, AudioDownload } from "@/types";
 
@@ -15,7 +14,6 @@ const SINGLES_GROUP_ID = "singles";
 const CERVANTES_GROUP_ID = "cervantes-2026-09-13";
 
 export default function MusicPage() {
-  const { isBreakpointOrAbove, isBreakpointOrBelow } = useBreakpoint();
   const singles = SINGLES ?? [];
   const cervantesRecordings = CERVANTES_RECORDINGS ?? [];
   const songs = [...singles, ...cervantesRecordings];
@@ -54,50 +52,25 @@ export default function MusicPage() {
   };
 
   return (
-    <section className="h-screen max-h-screen flex flex-col items-center">
-      <div className="flex flex-row h-screen max-h-screen w-screen">
-        {isBreakpointOrAbove("xl") && (
-          <Accordion
-            groups={[cervantesGroup, singlesGroup]}
-            selectedGroupId={selectedGroupId}
-            selectedOptionId={selectedSongId}
-            onGroupClick={handleGroupClick}
-            onOptionClick={handleOptionClick}
-          />
-        )}
-        <div
-          className={`
-                    w-full
-                    flex
-                    flex-col
-                    justify-start
-                    items-center
-                    gap-4
-                    xl:gap-0
-                `}
-        >
-          <h1
-            className={`${teko.className} hidden xl:flex xl:text-7xl py-5 text-yellow`}
-          >
-            Music
-          </h1>
-          <AudioPlayer
-            songs={songs}
-            selectedSongId={selectedSongId}
-            onSelectedSongIdChange={setSelectedSongId}
-          />
-          {isBreakpointOrBelow("lg") && (
-            <Accordion
-              groups={[cervantesGroup, singlesGroup]}
-              selectedGroupId={selectedGroupId}
-              selectedOptionId={selectedSongId}
-              onGroupClick={handleGroupClick}
-              onOptionClick={handleOptionClick}
-            />
-          )}
-        </div>
-      </div>
-    </section>
+    <MediaLayout
+      title="Music"
+      player={
+        <AudioPlayer
+          songs={songs}
+          selectedSongId={selectedSongId}
+          onSelectedSongIdChange={setSelectedSongId}
+        />
+      }
+      list={
+        <Accordion
+          groups={[cervantesGroup, singlesGroup]}
+          selectedGroupId={selectedGroupId}
+          selectedOptionId={selectedSongId}
+          onGroupClick={handleGroupClick}
+          onOptionClick={handleOptionClick}
+        />
+      }
+    />
   );
 }
 

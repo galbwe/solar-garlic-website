@@ -8,14 +8,11 @@ import EventCard from "@/components/EventCard";
 import SocialLinks from "@/components/SocialLinks";
 import { EVENTS } from "@/constants";
 import { teko } from "@/fonts";
-import useBreakpoint from "@/hooks/useBreakpoint";
 
 import type { Event } from "@/types";
 
 export default function EventPage() {
   const events = getFutureEvents(EVENTS);
-
-  const { isBreakpointOrBelow } = useBreakpoint();
 
   return (
     <section className="mt-8 px-2 md:px-4 lg:px-8 flex flex-col items-center">
@@ -38,9 +35,9 @@ export default function EventPage() {
         )}
         <div className="p-8">
           <Image
-            className="rounded-sm border-b-2 border-b-purple-light"
-            width={isBreakpointOrBelow("lg") ? 480 : 700}
-            height={isBreakpointOrBelow("lg") ? 480 : 700}
+            className="h-auto w-[480px] max-w-full rounded-sm border-b-2 border-b-purple-light xl:w-[700px]"
+            width={700}
+            height={700}
             src={djGuysPhoto01}
             alt="Solar Garlic jamming at a rehearsal"
           />

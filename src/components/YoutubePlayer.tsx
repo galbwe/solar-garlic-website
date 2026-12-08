@@ -1,7 +1,9 @@
 import Image from "next/image";
 
 import youtubeIcon from "../../public/youtube.svg";
-import useBreakpoint from "@/hooks/useBreakpoint";
+
+const VIDEO_SIZE =
+  "w-full h-[35%] md:h-[50%] lg:h-[60%] xl:h-[65%] 2xl:h-4/5 2xl:w-4/5";
 
 interface YoutubePlayerProps {
   src?: string;
@@ -14,8 +16,6 @@ export default function YoutubePlayer({
   autoplay = false,
   fallbackUrl,
 }: YoutubePlayerProps) {
-  const { breakpoint } = useBreakpoint();
-  const [videoWidth, videoHeight] = getVideoSize(breakpoint);
   if (src) {
     // set the autoplay parameter in the youtube source url
     const urlParams = new URLSearchParams(src);
@@ -40,11 +40,7 @@ export default function YoutubePlayer({
 
     return (
       <iframe
-        className="rounded-sm border-2 border-purple-light"
-        style={{
-          width: videoWidth,
-          height: videoHeight,
-        }}
+        className={`${VIDEO_SIZE} rounded-sm border-2 border-purple-light`}
         src={youtubeUrl}
         title="YouTube video player"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -57,18 +53,13 @@ export default function YoutubePlayer({
   // return a placeholder if no video source
   // link to the fallbackUrl, which should be the band's youtube channel
   return (
-    <a href={fallbackUrl} target="_blank" rel="noopener noreferrer">
-      <div
-        style={{ width: videoWidth, height: videoHeight }}
-        className={`
-                    bg-purple 
-                    border-2 
-                    border-purple-light 
-                    rounded 
-                    flex 
-                    justify-center 
-                    items-center`}
-      >
+    <a
+      className={VIDEO_SIZE}
+      href={fallbackUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <div className="flex h-full w-full items-center justify-center rounded border-2 border-purple-light bg-purple">
         <Image
           width={100}
           height={100}
@@ -78,21 +69,4 @@ export default function YoutubePlayer({
       </div>
     </a>
   );
-}
-
-function getVideoSize(breakpoint: string): Array<string> {
-  switch (breakpoint) {
-    case "2xl":
-      return ["80%", "80%"];
-    case "xl":
-      return ["100%", "65%"];
-    case "lg":
-      return ["100%", "60%"];
-    case "md":
-      return ["100%", "50%"];
-    case "sm":
-      return ["100%", "35%"];
-    default:
-      return ["500", "300"];
-  }
 }

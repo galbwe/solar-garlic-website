@@ -11,30 +11,26 @@ import { NavItem } from "@/types";
 import NavLinks from "@/components/NavLinks";
 import SocialLinks from "@/components/SocialLinks";
 import { teko } from "@/fonts";
-import useBreakpoint from "@/hooks/useBreakpoint";
 
 interface NavProps {
   items: Array<NavItem>;
-  breakpoint?: number;
 }
 
 // TODO: change purple and yellow to more generic names for colors according to a theme
 
-export default function Nav({ items, breakpoint }: NavProps) {
-  const { isBreakpointOrAbove } = useBreakpoint();
-
-  // TODO: refactor to use breakpoint hooks instead of rendering multiple navs
-
-  if (isBreakpointOrAbove("xl")) {
-    return <NavDesktop items={items} breakpoint={breakpoint} />;
-  }
-  return <NavMobile items={items} breakpoint={breakpoint} />;
+export default function Nav({ items }: NavProps) {
+  return (
+    <>
+      <NavDesktop items={items} />
+      <NavMobile items={items} />
+    </>
+  );
 }
 
 function NavDesktop({ items }: NavProps) {
   return (
     <nav
-      className={`flex justify-between items-center h-24 pr-6 bg-purple border-b-2 border-b-purple-light ${teko.className}`}
+      className={`hidden xl:flex justify-between items-center h-24 pr-6 bg-purple border-b-2 border-b-purple-light ${teko.className}`}
     >
       <Link
         href="/"
@@ -57,8 +53,8 @@ function NavMobile({ items }: NavProps) {
   const closeMenu = () => setIsMenuOpen(false);
 
   return (
-    <nav className={`flex flex-col ${teko.className}`}>
-      <div className="pl-0 pr-6 xl:pr-3 flex flex-row justify-between items-center h-24 bg-purple border-b-2 border-b-purple-light">
+    <nav className={`flex flex-col xl:hidden ${teko.className}`}>
+      <div className="pl-0 pr-6 flex flex-row justify-between items-center h-24 bg-purple border-b-2 border-b-purple-light">
         <Link
           href="/"
           className="text-2xl text-yellow flex flex-row gap-2 h-full"
