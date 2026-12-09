@@ -59,6 +59,8 @@ export interface AudioDownload {
   title: string;
   date: string;
   file: string;
+  /** Where a live recording was made; absent for studio singles */
+  venue?: string;
   spotify?: string;
   isDefault?: boolean;
 }

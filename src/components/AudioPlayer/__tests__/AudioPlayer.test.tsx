@@ -201,6 +201,90 @@ describe("AudioPlayer", () => {
     expect(link?.getAttribute("rel")).toBe("noopener noreferrer");
   });
 
+  describe("now playing header", () => {
+    const liveSong: AudioDownload = {
+      id: "live",
+      title: "People of the Sun",
+      date: "2026-09-13T00:00:00",
+      file: "people-of-the-sun.mp3",
+      venue: "Cervantes'",
+    };
+    const single: AudioDownload = {
+      id: "single",
+      title: "Shining Lights",
+      date: "2026-06-26T00:00:00",
+      file: "shining-lights.mp3",
+    };
+
+    it("shows the current track title as a heading and a venue · date subtitle", () => {
+      vi.mocked(useAudioPlayer).mockReturnValue({
+        ...basePlayer,
+        currentSong: liveSong,
+      });
+      render(
+        <AudioPlayer
+          songs={[liveSong, single]}
+          selectedSongId="live"
+          onSelectedSongIdChange={() => {}}
+        />,
+      );
+      expect(screen.getByText("Now playing")).toBeTruthy();
+      const heading = screen.getByRole("heading", {
+        name: "People of the Sun",
+      });
+      expect(heading.classList).toContain("font-display");
+      expect(
+        screen.getByText("Live at Cervantes' · Sep 13, 2026"),
+      ).toBeTruthy();
+      expect(screen.getByAltText("Solar Garlic logo")).toBeTruthy();
+    });
+
+    it("updates the title and subtitle when a different track is selected", () => {
+      vi.mocked(useAudioPlayer).mockReturnValue({
+        ...basePlayer,
+        currentSong: liveSong,
+      });
+      const { rerender } = render(
+        <AudioPlayer
+          songs={[liveSong, single]}
+          selectedSongId="live"
+          onSelectedSongIdChange={() => {}}
+        />,
+      );
+      vi.mocked(useAudioPlayer).mockReturnValue({
+        ...basePlayer,
+        currentSong: single,
+      });
+      rerender(
+        <AudioPlayer
+          songs={[liveSong, single]}
+          selectedSongId="single"
+          onSelectedSongIdChange={() => {}}
+        />,
+      );
+      expect(
+        screen.getByRole("heading", { name: "Shining Lights" }),
+      ).toBeTruthy();
+      expect(screen.getByText("Single · Jun 26, 2026")).toBeTruthy();
+      expect(screen.queryByText("People of the Sun")).toBeNull();
+    });
+
+    it("omits the header when there is no current song", () => {
+      vi.mocked(useAudioPlayer).mockReturnValue({
+        ...basePlayer,
+        currentSong: null,
+      });
+      render(
+        <AudioPlayer
+          songs={[]}
+          selectedSongId={null}
+          onSelectedSongIdChange={() => {}}
+        />,
+      );
+      expect(screen.queryByText("Now playing")).toBeNull();
+    });
+  });
+
   it("renders gracefully when there is no current song", () => {
     vi.mocked(useAudioPlayer).mockReturnValue({
       ...basePlayer,
