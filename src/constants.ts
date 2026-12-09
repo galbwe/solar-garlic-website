@@ -26,6 +26,7 @@ export const NAV_ITEMS = [
   { title: "Events", href: "/events" },
   { title: "About", href: "/about" },
   { title: "Contact", href: "/contact" },
+  { title: "Book Us", href: "/booking" },
 ];
 
 export const CERVANTES_RECORDINGS = [
