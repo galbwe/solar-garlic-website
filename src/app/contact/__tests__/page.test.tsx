@@ -16,3 +16,12 @@ describe("Contact email field", () => {
     expect(input.classList).not.toContain("bg-white");
   });
 });
+
+describe("Mailing list signup", () => {
+  it("has a mailing-list anchor that other pages can link to", () => {
+    const { container } = render(<Contact />);
+    const section = container.querySelector("#mailing-list");
+    expect(section).not.toBeNull();
+    expect(section?.textContent).toContain("Join Our Mailing List");
+  });
+});
