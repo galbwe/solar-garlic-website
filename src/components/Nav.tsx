@@ -40,7 +40,7 @@ function NavDesktop({ items }: NavProps) {
       </Link>
       <div className="flex flex-row gap-6 justify-end items-center">
         <NavLinks items={items} linkSize="text-3xl" />
-        <SocialLinks width={40} height={40} />
+        <SocialLinks width={40} height={40} className="hidden xl:flex" />
       </div>
     </nav>
   );
@@ -80,7 +80,7 @@ function NavMobile({ items }: NavProps) {
         )}
       </div>
       {isMenuOpen && (
-        <div className="bg-purple border-b-2 border-b-purple-light flex justify-center p-4">
+        <div className="bg-purple border-b-2 border-b-purple-light flex flex-col items-center gap-4 p-4">
           {/* // menu drawer with nav links */}
           <NavLinks
             mobile
@@ -88,6 +88,7 @@ function NavMobile({ items }: NavProps) {
             linkSize="text-4xl"
             onClick={closeMenu}
           />
+          <SocialLinks width={32} height={32} />
         </div>
       )}
     </nav>

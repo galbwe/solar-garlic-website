@@ -68,10 +68,9 @@ test.describe('Social Media Links in Navigation', () => {
     await expect(spotifyLink).toHaveAttribute('target', '_blank');
   });
 
-  test('should display social media links only on desktop viewports', async ({
+  test('should display social media links in the desktop nav', async ({
     page,
   }) => {
-    // Test on desktop viewport (should be visible)
     await page.setViewportSize({ width: 1280, height: 1024 });
     await page.goto('/');
     await page.waitForLoadState('networkidle');
@@ -79,10 +78,34 @@ test.describe('Social Media Links in Navigation', () => {
     const instagramLink = page.locator('a[href="' + INSTAGRAM_URL + '"]');
     const facebookLink = page.locator('a[href="' + FACEBOOK_URL + '"]');
 
-    // On desktop, the social links should be visible (not sr-only)
     await expect(instagramLink).toBeVisible();
     await expect(facebookLink).toBeVisible();
   });
-
-
 });
+
+for (const { name, width, height } of [
+  { name: 'mobile', width: 375, height: 740 },
+  { name: 'tablet', width: 800, height: 800 },
+  { name: 'desktop', width: 1280, height: 800 },
+]) {
+  test.describe(`Social links on ${name}`, () => {
+    test.use({ viewport: { width, height } });
+
+    test('are visible with a hit area of at least 44x44px', async ({ page }) => {
+      await page.goto('/');
+      await page.waitForLoadState('networkidle');
+      if (width < 1024) {
+        await page.getByAltText('Hamburger icon').click();
+      }
+
+      // The desktop and mobile navs both render the links; one is hidden.
+      const spotifyLink = page
+        .locator('a[href="' + SPOTIFY_URL + '"]')
+        .filter({ visible: true });
+      await expect(spotifyLink).toHaveCount(1);
+      const box = await spotifyLink.boundingBox();
+      expect(box!.width).toBeGreaterThanOrEqual(44);
+      expect(box!.height).toBeGreaterThanOrEqual(44);
+    });
+  });
+}
