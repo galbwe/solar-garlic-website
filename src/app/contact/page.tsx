@@ -80,6 +80,7 @@ export default function Contact() {
       </Card>
       <Card>
         <form
+          id="mailing-list"
           onSubmit={handleSubscribeToMailingList}
           className="mx-auto flex w-full max-w-2xl flex-col items-start space-y-4"
         >
