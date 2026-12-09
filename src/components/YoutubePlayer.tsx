@@ -9,12 +9,15 @@ interface YoutubePlayerProps {
   src?: string;
   autoplay?: boolean;
   fallbackUrl: string;
+  /** Replaces the default sizing, which fills the media layout */
+  className?: string;
 }
 
 export default function YoutubePlayer({
   src,
   autoplay = false,
   fallbackUrl,
+  className = VIDEO_SIZE,
 }: YoutubePlayerProps) {
   if (src) {
     // set the autoplay parameter in the youtube source url
@@ -40,7 +43,7 @@ export default function YoutubePlayer({
 
     return (
       <iframe
-        className={`${VIDEO_SIZE} rounded-sm border-2 border-purple-light`}
+        className={`${className} rounded-sm border-2 border-purple-light`}
         src={youtubeUrl}
         title="YouTube video player"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -54,7 +57,7 @@ export default function YoutubePlayer({
   // link to the fallbackUrl, which should be the band's youtube channel
   return (
     <a
-      className={VIDEO_SIZE}
+      className={className}
       href={fallbackUrl}
       target="_blank"
       rel="noopener noreferrer"
