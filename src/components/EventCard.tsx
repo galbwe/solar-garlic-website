@@ -9,10 +9,9 @@ import { useState } from "react";
 import { teko } from "@/fonts";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
+import { buildIcs } from "@/lib/ics";
 import { Event, TicketInfo } from "@/types";
 import locationIconWhite from "../../public/location-icon-white.svg";
-
-// TODO: add a link / button to automatically create a google calendar event
 
 interface EventCardProps {
   event: Event;
@@ -41,6 +40,14 @@ export default function EventCard({ event }: EventCardProps) {
   const dateFormatted = format(datetime, "EEEE LLLL do");
   const showTime = format(datetime, "h:mmaaa");
 
+  const icsHref = `data:text/calendar;charset=utf-8,${encodeURIComponent(buildIcs(event))}`;
+  const icsName = `${
+    title
+      .replace(/[^a-z0-9]+/gi, "-")
+      .replace(/^-|-$/g, "")
+      .toLowerCase() || "event"
+  }.ics`;
+
   const doorsTime = doors
     ? format(parseJSON(doors, { in: tz(timezone) }), "haaa")
     : null;
@@ -53,7 +60,7 @@ export default function EventCard({ event }: EventCardProps) {
         </h3>
         <p className="text-xl xl:text-2xl">{dateFormatted}</p>
       </div>
-      <div className="flex flex-col gap-2 xl:gap-4 text-xl xl:text-3xl p-x-4 pt-4">
+      <div className="flex flex-col gap-2 xl:gap-4 text-base lg:text-lg px-4 pt-4">
         <div className="flex flex-row flex-wrap justify-between gap-x-6">
           <a
             className="hover:text-yellow hover:underline"
@@ -90,7 +97,7 @@ export default function EventCard({ event }: EventCardProps) {
         {!!ticketsUrl && (
           <div className="w-full flex flex-row justify-center">
             <Button
-              className="mt-4 w-full text-xl"
+              className="mt-4 w-full"
               href={ticketsUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -99,12 +106,19 @@ export default function EventCard({ event }: EventCardProps) {
             </Button>
           </div>
         )}
+        <a
+          className="text-yellow self-start text-sm underline hover:opacity-80"
+          href={icsHref}
+          download={icsName}
+        >
+          Add to calendar
+        </a>
         {!!extraText && <p className="text-md font-light">{extraText}</p>}
 
         {!!ticketInfo && !showTicketInfo && (
           <div className="w-full flex flex-row justify-center">
             <Button
-              className="mt-4 w-full text-xl xl:w-1/2"
+              className="mt-4 w-full"
               onClick={() => setShowTicketInfo(true)}
             >
               Get Tickets
@@ -122,7 +136,7 @@ export default function EventCard({ event }: EventCardProps) {
 
 function TicketInfoPanel({ ticketInfo }: { ticketInfo: TicketInfo }) {
   return (
-    <div className="mt-4 text-xl xl:text-2xl bg-purple-light p-2 xl:p-4">
+    <div className="mt-4 text-base lg:text-lg bg-purple-light p-2 xl:p-4">
       <p>{ticketInfo.text}</p>
       <ul className="mt-2 flex flex-col gap-1">
         {ticketInfo.links.map((link) => (

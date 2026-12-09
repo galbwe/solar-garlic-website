@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import EventCard from "../EventCard";
+import { Event } from "@/types";
 
 // next/font only works inside the Next.js compiler
 vi.mock("@/fonts", () => ({
@@ -35,6 +36,13 @@ describe("EventCard header", () => {
     expect(header?.classList).toContain("flex-wrap");
     expect(header?.classList).toContain("gap-x-6");
   });
+
+  it("shows the date once, in the event timezone", () => {
+    // 03:00Z on Jan 2 is still Jan 1 in America/Denver
+    render(<EventCard event={event} />);
+    expect(screen.getAllByText("Friday January 1st")).toHaveLength(1);
+    expect(screen.queryByTestId("date-block")).toBeNull();
+  });
 });
 
 describe("EventCard tickets", () => {
@@ -68,5 +76,44 @@ describe("EventCard tickets", () => {
     const dm = screen.getByRole("link", { name: "DM" });
     expect(dm.classList).toContain("text-yellow");
     expect(dm.getAttribute("style")).toBeNull();
+  });
+});
+
+describe("EventCard type scale", () => {
+  it("uses a valid padding class and body-sized details", () => {
+    const { container } = render(<EventCard event={event} />);
+    expect(container.querySelector(".p-x-4")).toBeNull();
+    const details = container.querySelector(".px-4");
+    expect(details).not.toBeNull();
+    expect(details?.classList).toContain("text-base");
+    expect(details?.classList).toContain("lg:text-lg");
+    expect(details?.classList).not.toContain("text-xl");
+    expect(details?.classList).not.toContain("xl:text-3xl");
+  });
+});
+
+describe("EventCard ticket button sizing", () => {
+  it("gives the link and the reveal button the same width", () => {
+    const info = { text: "t", links: [] };
+    const widths = (e: Event) => {
+      const { unmount } = render(<EventCard event={e} />);
+      const el = screen.getByText("Get Tickets");
+      const w = [...el.classList].filter((c) => /(^|:)w-/.test(c)).sort();
+      unmount();
+      return w;
+    };
+    const link = widths({ ...event, ticketsUrl: "https://example.com/t" });
+    const reveal = widths({ ...event, ticketInfo: info });
+    expect(link.length).toBeGreaterThan(0);
+    expect(link).toEqual(reveal);
+  });
+});
+
+describe("EventCard add to calendar", () => {
+  it("offers an .ics download as a secondary link", () => {
+    render(<EventCard event={event} />);
+    const link = screen.getByRole("link", { name: /add to calendar/i });
+    expect(link.getAttribute("download")).toMatch(/\.ics$/);
+    expect(link.getAttribute("href")).toMatch(/^data:text\/calendar/);
   });
 });
