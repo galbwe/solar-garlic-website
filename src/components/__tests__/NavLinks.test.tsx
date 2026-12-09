@@ -68,6 +68,13 @@ describe("NavLinks", () => {
     expect(ul?.className).toContain("flex-col");
   });
 
+  it("spaces out the condensed links", () => {
+    const { container } = render(<NavLinks items={mockNavItems} />);
+    expect(container.querySelector("ul")?.classList).toContain("gap-6");
+    const item = container.querySelector("li");
+    expect(item?.classList).toContain("tracking-wide");
+  });
+
   it("renders zero links when given an empty items array", () => {
     render(<NavLinks items={[]} />);
     const links = screen.queryAllByRole("link");

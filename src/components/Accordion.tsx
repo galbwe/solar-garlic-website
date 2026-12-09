@@ -5,7 +5,7 @@ import Image from "next/image";
 import { AccordionGroup, AccordionOption } from "@/types";
 import chevronDown from "../../public/chevron-down.svg";
 import chevronRight from "../../public/chevron-right.svg";
-import { teko, notoSansDisplay } from "@/fonts";
+import { teko } from "@/fonts";
 
 interface AccordionProps<G, O> {
   groups: Array<AccordionGroup<G, O>>;
@@ -52,9 +52,9 @@ export default function Accordion<G, O>({
               onClick={() => onGroupClick(group)}
             >
               <div className="flex flex-col">
-                <h2 className={`${teko.className} text-2xl text-yellow`}>
+                <span className={`${teko.className} text-2xl text-yellow`}>
                   {group.title}
-                </h2>
+                </span>
                 <p>{group.subtext}</p>
               </div>
               {selectedGroupId === group.id ? (
@@ -95,11 +95,9 @@ export default function Accordion<G, O>({
                       `}
                       onClick={() => onOptionClick(option)}
                     >
-                      <h2
-                        className={`${notoSansDisplay.className} text-lg text-yellow`}
-                      >
+                      <span className="text-lg text-yellow">
                         {option.title}
-                      </h2>
+                      </span>
                       <p>{option.subtext}</p>
                     </li>
                   );

@@ -19,7 +19,7 @@ export default function About() {
       <PageHeader title="About" />
       <section className="flex w-full flex-row justify-center gap-4">
         <Card className="w-full text-lg leading-relaxed lg:text-xl xl:w-1/2">
-          <p>
+          <p className="mx-auto max-w-prose">
             Solar Garlic is a Denver-based jam band mixing funk and indie vibes
             into their original music and covers. Brought together in late 2023
             through a mutual love of melting faces at local jam sessions, they
@@ -28,7 +28,7 @@ export default function About() {
             style of jam music at local Denver venues such as The Lion&apos;s
             Lair, The Roxy on Broadway, and Goosetown Tavern.
           </p>
-          <p className="mt-4">
+          <p className="mx-auto mt-4 max-w-prose">
             The band is excited to introduce new music and return to the stage
             in 2026. See you out there!
           </p>

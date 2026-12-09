@@ -112,14 +112,33 @@ for (const { name, width, height } of VIEWPORTS) {
       }
     });
 
-    test('events photo is sized for the viewport', async ({ page }) => {
+    test('headings never skip a level', async ({ page }) => {
+      for (const route of ['/about', '/contact', '/events', '/music', '/videos']) {
+        await page.goto(route);
+        const levels = await page
+          .locator('h1, h2, h3, h4, h5, h6')
+          .evaluateAll((els) => els.map((el) => Number(el.tagName[1])));
+        expect(levels[0], route).toBe(1);
+        levels.slice(1).forEach((level, i) => {
+          expect(level, route).toBeGreaterThan(1);
+          expect(level - levels[i], route).toBeLessThanOrEqual(1);
+        });
+      }
+    });
+
+    test('events list and photo share one width', async ({ page }) => {
       await page.goto('/events');
-      const photo = page.getByAltText('Solar Garlic jamming at a rehearsal');
-      const { width: photoWidth } = await box(photo);
+      const list = await box(page.getByTestId('events-list'));
+      const photo = await box(
+        page.getByAltText('Solar Garlic jamming at a rehearsal'),
+      );
+      expect(photo.width).toBeCloseTo(list.width, 0);
       if (isDesktop) {
-        expect(photoWidth).toBe(700);
+        expect(photo.x).toBeGreaterThan(list.x + list.width);
+        expect(photo.y).toBeCloseTo(list.y, 0);
       } else {
-        expect(photoWidth).toBeLessThanOrEqual(Math.min(480, width));
+        expect(photo.x).toBeCloseTo(list.x, 0);
+        expect(photo.y).toBeGreaterThan(list.y + list.height);
       }
     });
   });

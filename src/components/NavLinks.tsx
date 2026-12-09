@@ -20,7 +20,7 @@ export default function NavLinks({
   const listItems = items.map((item) => (
     <li
       key={item.title}
-      className={`${linkSize} text-yellow hover:text-yellow-light hover:underline`}
+      className={`${linkSize} text-yellow tracking-wide hover:text-yellow-light hover:underline`}
     >
       <Link href={item.href} onClick={() => onClick && onClick()}>
         {item.title}
@@ -32,5 +32,5 @@ export default function NavLinks({
     return <ul className="flex flex-col items-start gap-4">{listItems}</ul>;
   }
 
-  return <ul className="flex flex-row gap-3">{listItems}</ul>;
+  return <ul className="flex flex-row gap-6">{listItems}</ul>;
 }
