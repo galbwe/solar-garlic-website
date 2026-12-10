@@ -6,10 +6,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { format } from "date-fns";
 
 import useAudioPlayer from "@/hooks/useAudioPlayer";
 import { AudioDownload } from "@/types";
 import downloadIcon from "../../../public/download-icon.svg";
+import logo from "../../../public/solar-garlic-logo.jpg";
 import spotifyIcon from "../../../public/spotify.svg";
 import styles from "./AudioPlayer.module.css";
 
@@ -35,6 +37,27 @@ export default function AudioPlayer({
         preload="metadata"
         className="hidden"
       />
+
+      {currentSong && (
+        <div className="flex w-full flex-row items-center gap-4">
+          <Image
+            src={logo}
+            alt="Solar Garlic logo"
+            width={80}
+            height={80}
+            className="rounded-control h-16 w-16 shrink-0 object-cover lg:h-20 lg:w-20"
+          />
+          <div className="flex min-w-0 flex-col">
+            <span className="text-muted text-xs tracking-widest uppercase">
+              Now playing
+            </span>
+            <h2 className="font-display text-yellow text-3xl leading-none tracking-wide lg:text-4xl">
+              {currentSong.title}
+            </h2>
+            <p className="text-muted text-sm">{getSubtitle(currentSong)}</p>
+          </div>
+        </div>
+      )}
 
       <div className="flex flex-row items-center gap-4 w-full">
         <span className="text-yellow text-sm w-10 text-right">
@@ -119,6 +142,11 @@ export default function AudioPlayer({
       )}
     </div>
   );
+}
+
+function getSubtitle(song: AudioDownload): string {
+  const source = song.venue ? `Live at ${song.venue}` : "Single";
+  return `${source} · ${format(new Date(song.date), "MMM d, yyyy")}`;
 }
 
 function getDownloadUrl(song: AudioDownload): string {
