@@ -1,4 +1,4 @@
-"use client";
+import type { Metadata } from "next";
 
 import bandPhoto from "../../../public/band-photo-02.jpg";
 import davie from "../../../public/davie.jpg";
@@ -12,6 +12,10 @@ import { teko } from "@/fonts";
 import Card from "@/components/ui/Card";
 import Container from "@/components/ui/Container";
 import PageHeader from "@/components/ui/PageHeader";
+
+export const metadata: Metadata = {
+  title: "About",
+};
 
 export default function About() {
   return (
