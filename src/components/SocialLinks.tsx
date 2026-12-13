@@ -16,12 +16,29 @@ import {
 interface SocialLinksProps {
   width: number;
   height: number;
+  /** Layout and visibility are up to the caller, e.g. "hidden xl:flex". */
+  className?: string;
 }
 
-export default function SocialLinks({ width, height }: SocialLinksProps) {
+// min-h-11 / min-w-11 keep every icon a tap target of at least 44x44px
+const linkClassName =
+  "inline-flex items-center justify-center min-h-11 min-w-11";
+
+export default function SocialLinks({
+  width,
+  height,
+  className = "",
+}: SocialLinksProps) {
   return (
-    <div className="flex flex-row justify-center items-center gap-4 sr-only xl:not-sr-only">
-      <a href={SPOTIFY_URL} target="_blank" rel="noopener noreferrer">
+    <div
+      className={`flex flex-row flex-wrap justify-center items-center gap-2 ${className}`}
+    >
+      <a
+        href={SPOTIFY_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={linkClassName}
+      >
         <Image
           src={spotifyIcon}
           alt="Spotify icon"
@@ -29,7 +46,12 @@ export default function SocialLinks({ width, height }: SocialLinksProps) {
           height={height}
         />
       </a>
-      <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
+      <a
+        href={INSTAGRAM_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={linkClassName}
+      >
         <Image
           src={instagramIcon}
           alt="Instagram icon"
@@ -37,7 +59,12 @@ export default function SocialLinks({ width, height }: SocialLinksProps) {
           height={height}
         />
       </a>
-      <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer">
+      <a
+        href={FACEBOOK_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={linkClassName}
+      >
         <Image
           src={facebookIcon}
           alt="Facebook icon"
@@ -45,7 +72,12 @@ export default function SocialLinks({ width, height }: SocialLinksProps) {
           height={height}
         />
       </a>
-      <a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer">
+      <a
+        href={YOUTUBE_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={linkClassName}
+      >
         <Image
           src={youtubeIcon}
           alt="Youtube icon"
@@ -53,7 +85,7 @@ export default function SocialLinks({ width, height }: SocialLinksProps) {
           height={height}
         />
       </a>
-      <a href={`mailto:${CONTACT_EMAIL}`}>
+      <a href={`mailto:${CONTACT_EMAIL}`} className={linkClassName}>
         <Image src={emailIcon} alt="Email icon" width={width} height={height} />
       </a>
     </div>
